@@ -6,138 +6,70 @@
 <title>لين ❤️ يوسف</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0a1a;--surface:#15102a;--pink:#ff4d8d;--pink2:#ff8fb8;--gold:#ffd166;--purple:#7c3aed;--text:#fff;--muted:#c9b8d6;--accent:var(--pink);}
-[data-color="purple"]{--accent:#a855f7;--pink:#a855f7;--pink2:#d8b4fe;}
-[data-color="blue"]{--accent:#38bdf8;--pink:#38bdf8;--pink2:#7dd3fc;}
-[data-color="gold"]{--accent:#fbbf24;--pink:#fbbf24;--pink2:#fde68a;}
-[data-theme="light"]{--bg:#fff5f8;--surface:#ffffff;--text:#2d1b2e;--muted:#7a5c7e;}
+:root{--bg:#0d0a1a;--pink:#ff4d8d;--pink2:#ff8fb8;--gold:#ffd166;--purple:#7c3aed;--text:#fff;--muted:#c9b8d6;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.9;transition:background .4s,color .4s;}
-section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.9;}
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;}
 section.visible{opacity:1;transform:translateY(0);}
-.hero{padding-top:100px;}
-.hero h1{font-family:'Great Vibes',cursive;font-size:clamp(46px,10vw,110px);background:linear-gradient(135deg,var(--accent),var(--gold),var(--pink2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;}
-.hero .sub{font-size:clamp(17px,4vw,26px);color:var(--muted);margin-top:10px;}
+.hero h1{font-family:'Great Vibes',cursive;font-size:clamp(46px,10vw,110px);background:linear-gradient(135deg,var(--pink),var(--gold),var(--pink2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero .sub{font-size:clamp(17px,4vw,24px);color:var(--muted);margin-top:10px;}
 .hero .flags{font-size:clamp(28px,6vw,44px);margin-top:16px;}
 .hero .names{font-size:clamp(20px,5vw,34px);font-weight:800;margin-top:8px;}
-.hero .names span{color:var(--accent);display:inline-block;animation:beat 1.5s infinite;}
+.hero .names span{color:var(--pink);display:inline-block;animation:beat 1.5s infinite;}
 @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
-.hero-img{margin-top:26px;width:min(320px,80vw);border-radius:24px;box-shadow:0 20px 50px rgba(255,77,141,.25);border:3px solid var(--accent);animation:floatImg 4s ease-in-out infinite;}
-@keyframes floatImg{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
-.music-btn,.theme-btn,.color-btn{position:fixed;z-index:100;border:none;padding:11px 16px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:13px;}
-.music-btn{top:18px;left:18px;background:linear-gradient(135deg,var(--accent),var(--pink2));color:#fff;box-shadow:0 6px 18px rgba(255,77,141,.35);}
-.theme-btn{top:18px;right:18px;background:var(--surface);color:var(--text);border:1px solid var(--accent);}
-.color-btn{top:70px;right:18px;background:var(--surface);color:var(--text);border:1px solid var(--accent);}
-.card{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border:1px solid var(--accent);border-radius:22px;padding:36px 26px;max-width:600px;width:100%;box-shadow:0 16px 45px rgba(255,77,141,.12);position:relative;overflow:hidden;}
-[data-theme="light"] .card{background:#fff;}
+.card{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border:1px solid rgba(255,77,141,.3);border-radius:22px;padding:36px 26px;max-width:600px;width:100%;}
 .card h2{font-size:clamp(24px,5.5vw,36px);color:var(--gold);margin-bottom:18px;}
 .card p{color:var(--muted);font-size:clamp(15px,3.4vw,19px);margin-bottom:14px;}
 .card .fr{font-style:italic;color:var(--pink2);}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:900px;width:100%;margin-top:26px;}
-.item{background:rgba(255,255,255,.05);border:1px solid var(--accent);border-radius:16px;padding:24px;transition:.25s;position:relative;overflow:hidden;}
-.item:hover{transform:translateY(-6px);box-shadow:0 15px 35px rgba(255,77,141,.2);}
+.item{background:rgba(255,255,255,.05);border:1px solid rgba(255,77,141,.22);border-radius:16px;padding:24px;}
 .item .emoji{font-size:32px;margin-bottom:10px;}
 .item h3{color:var(--gold);font-size:17px;margin-bottom:6px;}
 .item p{color:var(--muted);font-size:14px;}
-.heart-counter{position:relative;width:200px;height:200px;margin-top:20px;display:flex;align-items:center;justify-content:center;}
-.heart-counter svg{position:absolute;inset:0;width:100%;height:100%;animation:beat 1.5s infinite;}
-.heart-counter .num{position:relative;z-index:2;font-size:36px;font-weight:800;color:#fff;}
 .counter{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:26px;}
-.count-box{background:rgba(255,77,141,.1);border:1px solid var(--accent);border-radius:16px;padding:18px 22px;min-width:96px;}
-.count-box .num{font-size:clamp(26px,6vw,36px);font-weight:800;color:var(--accent);}
+.count-box{background:rgba(255,77,141,.1);border:1px solid rgba(255,77,141,.3);border-radius:16px;padding:18px 22px;min-width:96px;}
+.count-box .num{font-size:clamp(26px,6vw,36px);font-weight:800;color:var(--pink);}
 .count-box .lbl{font-size:13px;color:var(--muted);}
-.quote{font-family:'Great Vibes',cursive;font-size:clamp(28px,6vw,48px);background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;}
+.quote{font-family:'Great Vibes',cursive;font-size:clamp(28px,6vw,48px);background:linear-gradient(135deg,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px;}
 .final-sub{color:var(--muted);font-size:clamp(15px,3.4vw,20px);}
-.secret-btn,.share-btn{background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.4);color:var(--gold);padding:10px 24px;border-radius:999px;font-family:'Cairo',sans-serif;cursor:pointer;font-size:14px;margin-top:20px;margin-left:8px;margin-right:8px;}
-.gift-btn{background:linear-gradient(135deg,#7c3aed,var(--accent));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:15px;margin-top:20px;box-shadow:0 8px 25px rgba(124,58,237,.35);}
+.secret-btn{background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.4);color:var(--gold);padding:10px 24px;border-radius:999px;font-family:'Cairo',sans-serif;cursor:pointer;font-size:14px;margin-top:20px;}
 .secret-msg{display:none;margin-top:16px;color:var(--pink2);font-size:16px;}
 .floating-heart{position:fixed;bottom:-40px;pointer-events:none;z-index:2;animation:floatUp linear forwards;}
 @keyframes floatUp{0%{transform:translateY(0);opacity:.9;}100%{transform:translateY(-105vh);opacity:0;}}
+.gift-btn{background:linear-gradient(135deg,#7c3aed,var(--pink));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:15px;margin-top:20px;}
 .gift-box{display:none;margin-top:20px;font-size:40px;animation:shake .5s;}
 @keyframes shake{0%,100%{transform:rotate(0);}25%{transform:rotate(-10deg);}75%{transform:rotate(10deg);}}
-.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:900px;width:100%;margin-top:26px;}
-.img-grid img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:2px solid var(--accent);transition:.3s;}
-.img-grid img:hover{transform:scale(1.04);}
-.timeline{position:relative;max-width:600px;width:100%;margin-top:30px;padding:20px 0;}
-.timeline::before{content:"";position:absolute;right:20px;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--gold));}
-.tl-item{position:relative;padding:14px 50px 14px 0;text-align:right;}
-.tl-item::before{content:"❤";position:absolute;right:12px;top:16px;font-size:16px;color:var(--accent);}
-.tl-item h4{color:var(--gold);font-size:16px;}
-.tl-item p{color:var(--muted);font-size:14px;}
-.word-cloud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:700px;margin-top:20px;}
-.word{padding:8px 18px;border-radius:999px;background:rgba(255,77,141,.1);border:1px solid var(--accent);font-size:14px;color:var(--pink2);}
-.love-counter-btn{background:linear-gradient(135deg,var(--accent),var(--purple));border:none;color:#fff;padding:14px 30px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;font-size:16px;cursor:pointer;margin-top:20px;box-shadow:0 8px 25px rgba(255,77,141,.35);}
-.love-counter-num{font-size:44px;font-weight:800;color:var(--accent);margin-top:14px;}
-.typing{font-size:16px;color:var(--pink2);min-height:50px;margin-top:10px;}
-.petal{position:fixed;top:-30px;pointer-events:none;z-index:3;font-size:20px;animation:fall linear forwards;}
-@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1;}100%{transform:translateY(110vh) rotate(360deg);opacity:0;}}
-/* نيران */
-.firework{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:98;}
-/* بولارويد */
-.polaroid{background:#fff;padding:12px 12px 40px;border-radius:8px;box-shadow:0 10px 25px rgba(0,0,0,.3);transform:rotate(-3deg);transition:.3s;color:#333;width:200px;margin:10px;}
-.polaroid img{width:100%;height:150px;object-fit:cover;border-radius:4px;}
-.polaroid p{font-size:13px;text-align:center;margin-top:10px;color:#555;}
-.polaroid:hover{transform:rotate(0) scale(1.05);}
-.polaroids{display:flex;flex-wrap:wrap;justify-content:center;}
-/* عجلة */
-.wheel-wrap{position:relative;width:260px;height:260px;margin:30px auto;}
-.wheel{width:100%;height:100%;border-radius:50%;border:6px solid var(--gold);transition:transform 4s cubic-bezier(.17,.67,.12,.99);background:conic-gradient(var(--pink) 0 60deg, var(--purple) 60deg 120deg, var(--gold) 120deg 180deg, var(--pink2) 180deg 240deg, var(--accent) 240deg 300deg, #f472b6 300deg 360deg);}
-.wheel-pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:30px;z-index:5;}
-.spin-btn{background:linear-gradient(135deg,var(--accent),var(--purple));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;margin-top:20px;}
-.wheel-result{margin-top:16px;font-size:20px;color:var(--gold);font-weight:700;min-height:30px;}
-/* اختبار */
-.quiz-box{background:rgba(255,255,255,.05);border:1px solid var(--accent);border-radius:16px;padding:24px;max-width:500px;width:100%;margin-top:20px;}
-.quiz-q{font-size:18px;margin-bottom:16px;color:var(--gold);}
-.quiz-opt{display:block;width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--text);font-family:'Cairo',sans-serif;cursor:pointer;font-size:15px;}
-.quiz-opt:hover{background:rgba(255,77,141,.1);}
-/* دفتر */
-.book{perspective:1200px;max-width:500px;width:100%;height:320px;margin-top:30px;}
-.page{background:linear-gradient(135deg,#fff8e7,#ffe4ec);color:#5a2a4a;padding:30px;border-radius:12px;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 15px 40px rgba(0,0,0,.3);transition:transform .7s;transform-origin:right;font-family:'Cairo',sans-serif;line-height:1.9;}
-.page.flipped{transform:rotateY(-180deg);}
-@media(max-width:600px){.card{padding:28px 18px;}.count-box{min-width:78px;padding:14px 16px;}.img-grid img{height:140px;}.polaroid{width:150px;}}
+.anime-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:900px;width:100%;margin-top:26px;}
+.anime-grid img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:2px solid rgba(255,77,141,.3);transition:.3s;}
+.anime-grid img:hover{transform:scale(1.04);border-color:var(--pink);}
+@media(max-width:600px){.card{padding:28px 18px;}.count-box{min-width:78px;padding:14px 16px;}.anime-grid img{height:140px;}}
 </style>
 </head>
 <body>
-<button class="music-btn" id="musicBtn">🎵 موسيقى</button>
-<button class="theme-btn" id="themeBtn">🌙</button>
-<button class="color-btn" id="colorBtn">🎨</button>
-<audio id="bgMusic" loop preload="auto">
-  <source src="love.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" loop preload="auto"><source src="love.mp3" type="audio/mpeg"></audio>
+<button class="secret-btn" id="musicBtn" style="position:fixed;top:18px;left:18px;z-index:100;">🎵 موسيقى</button>
 
 <section class="hero">
   <h1>Lina ❤️ Youssef</h1>
-  <div class="sub" id="greeting">قصة حب من مصر إلى الجزائر</div>
+  <div class="sub" id="greeting">بداية جميلة بين مصر والجزائر</div>
   <div class="flags">🇪🇬 ❤️ 🇩🇿</div>
   <div class="names">لين <span>❤</span> يوسف</div>
-  <img class="hero-img" src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600" alt="حب">
 </section>
 
 <section>
   <div class="card">
-    <h2>إلى حبيبتي لين 💌</h2>
-    <p class="typing" id="typing"></p>
-    <p>كل يوم معكِ هدية، وكل لحظة أفكر فيها فيكِ يزداد قلبي نبضًا.</p>
-    <p class="fr">Je t'aime, ma chérie. Tu es mon cœur, mon âme, ma vie. ❤️</p>
+    <h2>أهلاً يا لين 💌</h2>
+    <p id="typing"></p>
+    <p>لسه بنتعرف، ولسه في حاجات كتير هكتشفها فيكِ... وكل يوم بيعدي بحس إن بدايتنا دي جميلة.</p>
+    <p class="fr">C'est juste le début, et c'est déjà beau. ❤️</p>
     <button class="secret-btn" id="secretBtn">💌 اضغطي هنا</button>
     <div class="secret-msg" id="secretMsg"></div>
   </div>
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">رسالة اليوم</h2>
-  <div class="card">
-    <p id="dailyMsg" style="font-size:18px;color:var(--pink2);"></p>
-  </div>
-</section>
-
-<section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">حبنا مستمر منذ</h2>
-  <div class="heart-counter">
-    <svg viewBox="0 0 32 29"><path fill="var(--accent)" d="M16 29s-13-8.35-13-17.5C3 6.5 6.5 3 10.5 3c2.2 0 4.2 1.1 5.5 3 1.3-1.9 3.3-3 5.5-3C25.5 3 29 6.5 29 11.5 29 20.65 16 29 16 29z"/></svg>
-    <div class="num" id="heartNum">0</div>
-  </div>
+  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">بداية تعارفنا منذ</h2>
   <div class="counter">
     <div class="count-box"><div class="num" id="days">0</div><div class="lbl">يوم</div></div>
     <div class="count-box"><div class="num" id="hours">0</div><div class="lbl">ساعة</div></div>
@@ -147,186 +79,67 @@ section.visible{opacity:1;transform:translateY(0);}
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">أشياء أحبها فيكِ</h2>
+  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">أول انطباع عنكِ</h2>
+  <div class="card">
+    <p>من أول ما اتكلمنا، حسيت إنك بنت مختلفة... هادية، محترمة، وطيبة.</p>
+  </div>
+</section>
+
+<section>
+  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">حاجات نفسي أعرفها عنكِ</h2>
   <div class="grid">
-    <div class="item"><div class="emoji">🌹</div><h3>جمالك</h3><p>جمالك لا يشبه أحدًا، يخطف قلبي كل مرة.</p></div>
-    <div class="item"><div class="emoji">😊</div><h3>ابتسامتك</h3><p>ابتسامتك تضيء أحلك أيامي.</p></div>
-    <div class="item"><div class="emoji">💖</div><h3>قلبك</h3><p>قلبك الطيب هو أجمل ما فيكِ.</p></div>
-    <div class="item"><div class="emoji">🌍</div><h3>وجودك</h3><p>وجودك في حياتي يجعل كل شيء أجمل.</p></div>
+    <div class="item"><div class="emoji">☕</div><h3>مشروبك المفضل</h3><p>قهوة؟ شاي؟ ولا حاجة تانية؟</p></div>
+    <div class="item"><div class="emoji">🎵</div><h3>أغنيتك المفضلة</h3><p>نفسي أسمعها وأفتكرك</p></div>
+    <div class="item"><div class="emoji">🌅</div><h3>أحلى وقت عندك</h3><p>الصبح ولا الليل؟</p></div>
+    <div class="item"><div class="emoji">📚</div><h3>بتحبي إيه؟</h3><p>قراءة؟ أفلام؟ مشي؟</p></div>
   </div>
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">آلة تصوير الذكريات</h2>
-  <div class="polaroids">
-    <div class="polaroid"><img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=400"><p>لحظة حب</p></div>
-    <div class="polaroid"><img src="https://images.pexels.com/photos/3768146/pexels-photo-3768146.jpeg?auto=compress&cs=tinysrgb&w=400"><p>قلوب</p></div>
-    <div class="polaroid"><img src="https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=400"><p>ورود</p></div>
-    <div class="polaroid"><img src="https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=400"><p>رومانسي</p></div>
+  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">صور كيوت (أنمي وكرتون)</h2>
+  <div class="anime-grid">
+    <img src="https://i.pinimg.com/736x/8e/1a/5b/8e1a5b8c5e1a5b8c5e1a5b8c5e1a5b8c.jpg" onerror="this.src='https://images.pexels.com/photos/3768146/pexels-photo-3768146.jpeg?auto=compress&cs=tinysrgb&w=400'" alt="anime">
+    <img src="https://i.pinimg.com/736x/2c/4e/7a/2c4e7a8b9c1d2e3f4a5b6c7d8e9f0a1b.jpg" onerror="this.src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=400'" alt="anime">
+    <img src="https://i.pinimg.com/736x/5f/6a/7b/5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c.jpg" onerror="this.src='https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=400'" alt="anime">
+    <img src="https://i.pinimg.com/736x/9d/8c/7b/9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a.jpg" onerror="this.src='https://images.pexels.com/photos/1024960/pexels-photo-1024960.jpeg?auto=compress&cs=tinysrgb&w=400'" alt="anime">
   </div>
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">فيلم حبنا</h2>
-  <div class="card">
-    <img id="slideshow" src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600" style="width:100%;border-radius:16px;height:250px;object-fit:cover;">
+  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">كلمات بسيطة</h2>
+  <div class="grid">
+    <div class="item"><div class="emoji">😊</div><h3>ابتسامتك</h3><p>بتفرق في يومي</p></div>
+    <div class="item"><div class="emoji">💬</div><h3>كلامك</h3><p>بحس إنه صادق</p></div>
+    <div class="item"><div class="emoji">🌹</div><h3>ذوقك</h3><p>بسيط وجميل</p></div>
+    <div class="item"><div class="emoji">🤍</div><h3>قلبك</h3><p>مبسوط إني عرفتك</p></div>
   </div>
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">عجلة الحظ الرومانسية</h2>
-  <div class="wheel-wrap">
-    <div class="wheel-pointer">▼</div>
-    <div class="wheel" id="wheel"></div>
-  </div>
-  <button class="spin-btn" id="spinBtn">🎡 لف العجلة</button>
-  <div class="wheel-result" id="wheelResult"></div>
-</section>
-
-<section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">اختبار حبنا</h2>
-  <div class="quiz-box" id="quizBox"></div>
-</section>
-
-<section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">دفتر حبنا</h2>
-  <div class="book"><div class="page" id="bookPage">اضغطي على الصفحة لتقليبها ❤️</div></div>
-</section>
-
-<section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">لين في كلمات</h2>
-  <div class="word-cloud">
-    <span class="word">جميلة</span><span class="word">طيبة</span><span class="word">حنونة</span>
-    <span class="word">مشرقة</span><span class="word">رقيقة</span><span class="word">ذكية</span>
-    <span class="word">قلبي</span><span class="word">حياتي</span><span class="word">روحي</span>
-    <span class="word">أجمل</span><span class="word">حب</span><span class="word">أبدي</span>
-  </div>
-</section>
-
-<section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">خريطة قلوبنا</h2>
-  <div class="card">
-    <svg viewBox="0 0 300 150" style="width:100%;max-width:400px;">
-      <circle cx="70" cy="70" r="40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"/>
-      <text x="70" y="75" text-anchor="middle" font-size="30">🇪🇬</text>
-      <text x="70" y="120" text-anchor="middle" fill="var(--muted)" font-size="12">مصر</text>
-      <circle cx="230" cy="70" r="40" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"/>
-      <text x="230" y="75" text-anchor="middle" font-size="30">🇩🇿</text>
-      <text x="230" y="120" text-anchor="middle" fill="var(--muted)" font-size="12">الجزائر</text>
-      <path d="M110 70 Q150 30 190 70" fill="none" stroke="var(--pink)" stroke-width="3" stroke-dasharray="4 4"/>
-      <text x="150" y="45" text-anchor="middle" font-size="24">❤️</text>
-    </svg>
-    <p>مسافة تفصلنا، لكن قلوبنا أقرب من أي مسافة.</p>
-  </div>
-</section>
-
-<section>
-  <div class="quote">أحبكِ يا لين</div>
-  <div class="final-sub">إلى الأبد... يوسف ❤️</div>
-  <button class="gift-btn" id="giftBtn">🎁 مفاجأة</button>
-  <div class="gift-box" id="giftBox">💍</div>
-  <div>
-    <button class="share-btn" id="shareBtn">📤 شاركي الموقع</button>
-    <button class="share-btn" id="waBtn">💬 واتساب</button>
-  </div>
+  <div class="quote">مبسوط إني عرفتكِ يا لين</div>
+  <div class="final-sub">ويارب الأيام الجاية تكون جميلة</div>
+  <button class="gift-btn" id="giftBtn">🌹 اضغطي</button>
+  <div class="gift-box" id="giftBox">🌹</div>
 </section>
 
 <script>
-// الموسيقى
 const music=document.getElementById('bgMusic');const mBtn=document.getElementById('musicBtn');
 mBtn.addEventListener('click',()=>{if(music.paused){music.play();mBtn.textContent='⏸️ إيقاف';}else{music.pause();mBtn.textContent='🎵 موسيقى';}});
-
-// الثيم
-const themeBtn=document.getElementById('themeBtn');
-if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');themeBtn.textContent='☀️';}
-themeBtn.addEventListener('click',()=>{const l=document.documentElement.getAttribute('data-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');themeBtn.textContent='🌙';localStorage.setItem('theme','dark');}else{document.documentElement.setAttribute('data-theme','light');themeBtn.textContent='☀️';localStorage.setItem('theme','light');}});
-
-// لوحة الألوان
-const colors=['pink','purple','blue','gold'];let ci=0;
-document.getElementById('colorBtn').addEventListener('click',()=>{ci=(ci+1)%colors.length;const c=colors[ci];if(c==='pink')document.documentElement.removeAttribute('data-color');else document.documentElement.setAttribute('data-color',c);});
-
-// رسالة حسب الوقت
 const hour=new Date().getHours();
-document.getElementById('greeting').textContent = hour<12?'صباح الخير يا أحلى صباح':hour<18?'مساء النور يا أجمل مساء':'مساء الحب يا لين ❤️';
-
-// نوع الكتابة
-const typingText='لين، يا أجمل ما حدث في حياتي. من مصر إلى الجزائر، أنتِ النور الذي يضيء أيامي، والصوت الذي يهدّئ روحي.';
+document.getElementById('greeting').textContent = hour<12?'صباح الخير يا لين ☀️':hour<18?'مساء النور يا لين 🌤️':'مساء الخير يا لين 🌙';
+const typingText='لين، لسه بنتعرف، بس حبيت أعمل لكِ حاجة صغيرة تعبر عن اللي جوايا...';
 const typingEl=document.getElementById('typing');let ti=0;
-function type(){if(ti<typingText.length){typingEl.textContent+=typingText.charAt(ti);ti++;setTimeout(type,60);}}
-setTimeout(type,800);
-
-// رسالة اليوم
-const dailyMsgs=['لين، أنتِ أجمل صدفة في حياتي ❤️','كل صباح أفكر فيكِ قبل حتى أن أفتح عيني','أحبكِ أكثر مما تعرفين','أنتِ السبب في أن أيامي أجمل','قلبي اختاركِ وأنتِ الأجمل','وعد: سأظل أحبكِ إلى الأبد','أنتِ الحلم الذي تحقق'];
-const dayOfYear=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000);
-document.getElementById('dailyMsg').textContent=dailyMsgs[dayOfYear%dailyMsgs.length];
-
-// العداد
+function type(){if(ti<typingText.length){typingEl.textContent+=typingText.charAt(ti);ti++;setTimeout(type,60);}}type();
 const startDate=new Date('2026-12-15T13:42:00+02:00');
-function updateCounter(){const now=new Date();let diff=now-startDate;if(diff<0)diff=0;const days=Math.floor(diff/86400000);document.getElementById('days').textContent=days;document.getElementById('heartNum').textContent=days;document.getElementById('hours').textContent=Math.floor((diff/3600000)%24);document.getElementById('mins').textContent=Math.floor((diff/60000)%60);document.getElementById('secs').textContent=Math.floor((diff/1000)%60);}
+function updateCounter(){const now=new Date();let diff=now-startDate;if(diff<0)diff=0;document.getElementById('days').textContent=Math.floor(diff/86400000);document.getElementById('hours').textContent=Math.floor((diff/3600000)%24);document.getElementById('mins').textContent=Math.floor((diff/60000)%60);document.getElementById('secs').textContent=Math.floor((diff/1000)%60);}
 updateCounter();setInterval(updateCounter,1000);
-
-// الرسالة السرية
-const secretMessages=['أنتِ أجمل شيء حدث لي ❤️','أحبكِ أكثر من أمس وأقل من غد','قلبي لكِ وحدك','كل يوم معكِ أجمل من اللي قبله','وعد: لن أترككِ أبدًا'];
+const secretMessages=['مبسوط إني عرفتك ❤️','بحس إنك بنت محترمة جداً','أول انطباع عنكِ كان جميل','لسه في حاجات كتير نفسي أعرفها عنكِ','يارب أيامنا الجاية تكون حلوة'];
 document.getElementById('secretBtn').addEventListener('click',()=>{const el=document.getElementById('secretMsg');el.textContent=secretMessages[Math.floor(Math.random()*secretMessages.length)];el.style.display='block';});
-
-// المفاجأة مراحل
-const giftSteps=['🎁','❤️','💍','لين... هل تتزوجينني؟ 💍❤️'];let giftStep=0;
-document.getElementById('giftBtn').addEventListener('click',()=>{const box=document.getElementById('giftBox');box.style.display='block';box.textContent=giftSteps[giftStep];box.style.fontSize=giftStep===3?'20px':'40px';giftStep=(giftStep+1)%giftSteps.length;});
-
-// مشاركة
-document.getElementById('shareBtn').addEventListener('click',()=>{if(navigator.share){navigator.share({title:'لين ❤️ يوسف',text:'موقع حب لين ويوسف',url:window.location.href});}else{navigator.clipboard.writeText(window.location.href);alert('تم نسخ الرابط ❤️');}});
-document.getElementById('waBtn').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent('لين، هذا الموقع لكِ ❤️ '+window.location.href),'_blank');});
-
-// ألعاب نارية عند اللمس + حديقة ورد
-document.addEventListener('click',(e)=>{
-  // نيران
-  for(let i=0;i<8;i++){
-    const f=document.createElement('div');f.className='firework';
-    const colorsArr=['#ff4d8d','#ffd166','#a855f7','#38bdf8','#ff8fb8'];
-    f.style.background=colorsArr[Math.floor(Math.random()*colorsArr.length)];
-    f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';
-    const angle=Math.random()*Math.PI*2;const dist=Math.random()*80+20;
-    const tx=Math.cos(angle)*dist;const ty=Math.sin(angle)*dist;
-    f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${tx}px,${ty}px) scale(0)`,opacity:0}],{duration:800,easing:'ease-out'});
-    document.body.appendChild(f);setTimeout(()=>f.remove(),800);
-  }
-  // وردة
-  const rose=document.createElement('div');rose.textContent='🌹';rose.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:20px;pointer-events:none;z-index:99;transition:1s;`;
-  document.body.appendChild(rose);requestAnimationFrame(()=>{rose.style.transform='translateY(-80px) scale(1.5)';rose.style.opacity='0';});setTimeout(()=>rose.remove(),1000);
-});
-
-// سلايدشو
-const slides=['https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600','https://images.pexels.com/photos/3768146/pexels-photo-3768146.jpeg?auto=compress&cs=tinysrgb&w=600','https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=600','https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=600'];let si=0;
-setInterval(()=>{si=(si+1)%slides.length;document.getElementById('slideshow').src=slides[si];},3000);
-
-// عجلة
-const wheel=document.getElementById('wheel');const spinBtn=document.getElementById('spinBtn');const resultEl=document.getElementById('wheelResult');
-const prizes=['وردة 🌹','مطعم 🍽️','سفرية ✈️','مفاجأة 🎁','قولي بحبك ❤️','فيلم 🎬'];let rot=0;
-spinBtn.addEventListener('click',()=>{rot+=360*4+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{const idx=Math.floor(Math.random()*prizes.length);resultEl.textContent='النتيجة: '+prizes[idx];},4100);});
-
-// اختبار
-const quiz=[{q:'متى بدأ حبنا؟',o:['15 ديسمبر 2026','1 يناير 2025','10 مارس 2024'],a:0},{q:'ما هو لوني المفضل؟',o:['أزرق','وردي','أخضر'],a:1},{q:'أين أول لقاء؟',o:['مصر','الجزائر','قريبًا ✈️'],a:2}];
-let qi=0;
-const quizBox=document.getElementById('quizBox');
-function renderQuiz(){if(qi>=quiz.length){quizBox.innerHTML='<h3 style="color:var(--gold)">أحسنتِ! ❤️</h3><p>أنتِ تعرفين كل شيء عنا</p>';return;}const q=quiz[qi];quizBox.innerHTML=`<div class="quiz-q">${q.q}</div>`+q.o.map((o,i)=>`<button class="quiz-opt" onclick="ans(${i})">${o}</button>`).join('');}
-window.ans=(i)=>{if(i===quiz[qi].a){qi++;renderQuiz();}else{alert('حاولي مرة أخرى ❤️');}};renderQuiz();
-
-// دفتر
-const bookPages=['في أول يوم... عرفت أنكِ مختلفة ❤️','كل رسالة منكِ كانت تضيء يومي','أحبكِ أكثر مما تتخيلين','وعد: سنبقى معًا إلى الأبد'];
-let bi=0;const pageEl=document.getElementById('bookPage');
-pageEl.addEventListener('click',()=>{pageEl.classList.add('flipped');setTimeout(()=>{bi=(bi+1)%bookPages.length;pageEl.textContent=bookPages[bi];pageEl.classList.remove('flipped');},700);});
-
-// قلوب متطايرة
+document.getElementById('giftBtn').addEventListener('click',()=>{document.getElementById('giftBox').style.display='block';document.getElementById('giftBtn').style.display='none';});
 let lastHeart=0;
 setInterval(()=>{const now=Date.now();if(now-lastHeart<1800)return;lastHeart=now;const h=document.createElement('div');h.className='floating-heart';h.textContent=['❤️','💖','💕','🌹'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.fontSize=(Math.random()*12+14)+'px';h.style.animationDuration=(Math.random()*3+5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8500);},1000);
-
-// شلال ورد عند الفتح
-function petalShower(){for(let i=0;i<25;i++){setTimeout(()=>{const p=document.createElement('div');p.className='petal';p.textContent=['🌹','🌸','💮','🌺'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'%';p.style.animationDuration=(Math.random()*3+3)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),7000);},i*150);}}
-petalShower();
-
-// ظهور تدريجي
 const sections=document.querySelectorAll('section');
-const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.15});
 sections.forEach(s=>observer.observe(s));
 </script>
 </body>
