@@ -1,157 +1,160 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>يوسف | مطوّر ويب</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg:#0b1120; --surface:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --accent2:#818cf8; }
-        [data-theme="light"] { --bg:#f8fafc; --surface:#fff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; --accent:#0284c7; --accent2:#6366f1; }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        html { scroll-behavior:smooth; }
-        body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); line-height:1.8; transition:.3s; }
-        .container { max-width:1000px; margin:0 auto; padding:0 24px; }
-        nav { position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-        .nav-inner { display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
-        .logo { font-weight:800; font-size:20px; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-        .nav-links { display:flex; gap:24px; align-items:center; }
-        .nav-links a { color:var(--muted); text-decoration:none; font-size:15px; transition:.2s; }
-        .nav-links a:hover { color:var(--accent); }
-        .theme-btn { background:var(--surface); border:1px solid var(--border); color:var(--text); width:40px; height:40px; border-radius:10px; cursor:pointer; font-size:18px; }
-        .hero { padding:100px 0 80px; text-align:center; }
-        .badge { display:inline-block; padding:6px 16px; border-radius:999px; background:color-mix(in srgb,var(--accent) 15%,transparent); color:var(--accent); font-size:13px; font-weight:600; margin-bottom:24px; }
-        .hero h1 { font-size:clamp(32px,6vw,56px); font-weight:800; line-height:1.3; margin-bottom:16px; }
-        .hero h1 span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-        .hero p { color:var(--muted); font-size:18px; max-width:600px; margin:0 auto 36px; }
-        .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-        .btn { padding:12px 28px; border-radius:12px; font-family:inherit; font-size:15px; font-weight:600; text-decoration:none; cursor:pointer; transition:.2s; border:1px solid transparent; }
-        .btn-primary { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; }
-        .btn-outline { background:transparent; color:var(--text); border-color:var(--border); }
-        section { padding:70px 0; }
-        .section-title { font-size:28px; font-weight:800; margin-bottom:12px; text-align:center; }
-        .section-sub { color:var(--muted); text-align:center; margin-bottom:44px; font-size:15px; }
-        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
-        .about-text p { color:var(--muted); margin-bottom:16px; }
-        .skills { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
-        .skill { padding:6px 16px; border-radius:999px; background:var(--surface); border:1px solid var(--border); font-size:13px; }
-        .about-card { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:30px; }
-        .stat { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border); }
-        .stat:last-child { border-bottom:none; }
-        .stat .num { font-weight:800; color:var(--accent); font-size:20px; }
-        .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
-        .project { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; transition:.25s; }
-        .project:hover { transform:translateY(-4px); border-color:var(--accent); }
-        .project-icon { width:48px; height:48px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
-        .project h3 { font-size:18px; margin-bottom:8px; }
-        .project p { color:var(--muted); font-size:14px; margin-bottom:16px; }
-        .project a { color:var(--accent); text-decoration:none; font-size:14px; font-weight:600; }
-        .contact-box { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:40px; text-align:center; }
-        .contact-box p { color:var(--muted); margin-bottom:24px; }
-        .socials { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-        .socials a { padding:10px 22px; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:14px; }
-        .socials a:hover { border-color:var(--accent); color:var(--accent); }
-        footer { text-align:center; padding:30px 0; color:var(--muted); font-size:13px; border-top:1px solid var(--border); }
-        @media (max-width:720px) { .about-grid { grid-template-columns:1fr; } .nav-links a:not(.theme-btn) { display:none; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لين ❤️ يوسف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a1a;--pink:#ff4d8d;--pink2:#ff8fb8;--gold:#ffd166;--text:#fff;--muted:#c9b8d6;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.9;}
+/* خلفية نجوم */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s infinite ease-in-out;}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8);}50%{opacity:1;transform:scale(1.3);}}
+/* قلب ينبض */
+.heart-bg{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:40vmin;opacity:.04;animation:beat 2s infinite;}
+@keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+/* الأقسام */
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;}
+/* Hero */
+.hero h1{font-family:'Great Vibes',cursive;font-size:clamp(48px,10vw,110px);background:linear-gradient(135deg,var(--pink),var(--gold),var(--pink2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp 1.2s ease both;line-height:1.2;}
+.hero .sub{font-size:clamp(18px,4vw,28px);color:var(--muted);margin-top:10px;animation:fadeUp 1.2s .3s ease both;}
+.hero .flag{font-size:34px;margin-top:18px;animation:fadeUp 1.2s .5s ease both;}
+.hero .names{font-size:clamp(20px,5vw,34px);font-weight:800;margin-top:10px;animation:fadeUp 1.2s .7s ease both;}
+.hero .names span{color:var(--pink);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+/* زر الموسيقى */
+.music-btn{position:fixed;top:20px;left:20px;z-index:100;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border:none;padding:12px 20px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 8px 25px rgba(255,77,141,.4);transition:.3s;}
+.music-btn:hover{transform:scale(1.05);}
+/* الرسالة */
+.love-card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(255,77,141,.3);border-radius:24px;padding:40px 30px;max-width:600px;box-shadow:0 20px 60px rgba(255,77,141,.15);animation:fadeUp 1s ease both;}
+.love-card h2{font-size:clamp(26px,6vw,40px);color:var(--gold);margin-bottom:20px;}
+.love-card p{color:var(--muted);font-size:clamp(16px,3.5vw,20px);margin-bottom:16px;}
+.love-card .fr{font-style:italic;color:var(--pink2);}
+/* العداد */
+.counter{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:30px;}
+.count-box{background:rgba(255,77,141,.1);border:1px solid rgba(255,77,141,.3);border-radius:16px;padding:18px 24px;min-width:100px;}
+.count-box .num{font-size:32px;font-weight:800;color:var(--pink);}
+.count-box .lbl{font-size:13px;color:var(--muted);}
+/* القلوب المتطايرة */
+.floating-heart{position:fixed;bottom:-50px;font-size:24px;pointer-events:none;z-index:2;animation:floatUp linear infinite;}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:1;}100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}}
+/* سبب */
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:900px;margin-top:30px;}
+.reason{background:rgba(255,255,255,.05);border:1px solid rgba(255,77,141,.25);border-radius:18px;padding:26px;transition:.3s;animation:fadeUp .8s ease both;}
+.reason:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 15px 35px rgba(255,77,141,.2);}
+.reason .emoji{font-size:34px;margin-bottom:12px;}
+.reason h3{color:var(--gold);font-size:18px;margin-bottom:8px;}
+.reason p{color:var(--muted);font-size:15px;}
+/* الخاتمة */
+.final{font-family:'Great Vibes',cursive;font-size:clamp(36px,8vw,80px);background:linear-gradient(135deg,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:beat 2s infinite;}
+.final-sub{color:var(--muted);margin-top:16px;font-size:clamp(16px,3.5vw,22px);}
+@media(max-width:600px){.love-card{padding:30px 20px;}.count-box{min-width:80px;padding:14px 16px;}.count-box .num{font-size:26px;}}
+</style>
 </head>
 <body>
-    <nav>
-        <div class="container nav-inner">
-            <div class="logo">يوسف</div>
-            <div class="nav-links">
-                <a href="#about">عني</a>
-                <a href="#projects">مشاريعي</a>
-                <a href="#contact">تواصل</a>
-                <button class="theme-btn" id="themeBtn">🌙</button>
-            </div>
-        </div>
-    </nav>
-    <header class="hero">
-        <div class="container">
-            <div class="badge">👋 مرحبًا بك</div>
-            <h1>أنا <span>يوسف</span><br>مطوّر ويب</h1>
-            <p>أبني مواقع وتطبيقات ويب عصرية، وأهتم بتجربة المستخدم والأداء.</p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn btn-primary">شاهد أعمالي</a>
-                <a href="#contact" class="btn btn-outline">تواصل معي</a>
-            </div>
-        </div>
-    </header>
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">عني</h2>
-            <p class="section-sub">نبذة مختصرة عني وعن مهاراتي</p>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>مرحبًا! أنا يوسف، مطوّر ويب شغوف ببناء تجارب رقمية جميلة وسريعة.</p>
-                    <p>أستمتع بتعلم التقنيات الجديدة وتحويل الأفكار إلى منتجات حقيقية.</p>
-                    <div class="skills">
-                        <span class="skill">HTML</span><span class="skill">CSS</span>
-                        <span class="skill">JavaScript</span><span class="skill">React</span>
-                        <span class="skill">Git</span><span class="skill">UI/UX</span>
-                    </div>
-                </div>
-                <div class="about-card">
-                    <div class="stat"><span>مشاريع مكتملة</span><span class="num">+10</span></div>
-                    <div class="stat"><span>سنوات خبرة</span><span class="num">+2</span></div>
-                    <div class="stat"><span>عملاء سعداء</span><span class="num">+5</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title">مشاريعي</h2>
-            <p class="section-sub">بعض الأعمال التي قمت بها</p>
-            <div class="projects-grid">
-                <div class="project">
-                    <div class="project-icon">🚀</div>
-                    <h3>موقع شخصي</h3>
-                    <p>صفحة بورتفوليو متجاوبة مع وضع ليلي ونهاري.</p>
-                    <a href="#">عرض المشروع ←</a>
-                </div>
-                <div class="project">
-                    <div class="project-icon">🛒</div>
-                    <h3>متجر إلكتروني</h3>
-                    <p>واجهة متجر بسيطة مع سلة مشتريات.</p>
-                    <a href="#">عرض المشروع ←</a>
-                </div>
-                <div class="project">
-                    <div class="project-icon">📝</div>
-                    <h3>تطبيق مهام</h3>
-                    <p>تطبيق لإدارة المهام اليومية مع حفظ محلي.</p>
-                    <a href="#">عرض المشروع ←</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">تواصل معي</h2>
-            <p class="section-sub">يسعدني سماع منك</p>
-            <div class="contact-box">
-                <p>هل لديك مشروع أو فكرة؟ لا تتردد في التواصل.</p>
-                <div class="socials">
-                    <a href="https://github.com/yousef1210200" target="_blank">GitHub</a>
-                    <a href="mailto:you@example.com">البريد</a>
-                    <a href="#">تويتر</a>
-                    <a href="#">لينكدإن</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <footer>© 2025 يوسف — صُنع بـ ❤️</footer>
-    <script>
-        const btn = document.getElementById('themeBtn');
-        const html = document.documentElement;
-        const saved = localStorage.getItem('theme');
-        if (saved === 'light') { html.setAttribute('data-theme','light'); btn.textContent='☀️'; }
-        btn.addEventListener('click', () => {
-            const isLight = html.getAttribute('data-theme') === 'light';
-            if (isLight) { html.removeAttribute('data-theme'); btn.textContent='🌙'; localStorage.setItem('theme','dark'); }
-            else { html.setAttribute('data-theme','light'); btn.textContent='☀️'; localStorage.setItem('theme','light'); }
-        });
-    </script>
+<div class="stars" id="stars"></div>
+<div class="heart-bg">❤️</div>
+<button class="music-btn" id="musicBtn">🎵 تشغيل الموسيقى</button>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-piano-109823.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Lina ❤️ Youssef</h1>
+  <div class="sub">قصة حب من الجزائر إلى الأبد</div>
+  <div class="flag">🇩🇿 ❤️ 🇩🇿</div>
+  <div class="names">لين <span>❤</span> يوسف</div>
+</section>
+
+<!-- الرسالة -->
+<section>
+  <div class="love-card">
+    <h2>إلى حبيبتي لين 💌</h2>
+    <p>لين، يا أجمل ما حدث في حياتي. من الجزائر الحبيبة إلى قلبي، أنتِ النور الذي يضيء أيامي، والصوت الذي يهدّئ روحي.</p>
+    <p>كل يوم معكِ هو هدية، وكل لحظة أفكر فيها فيكِ تزداد نبضات قلبي. أحبكِ أكثر مما تستطيع الكلمات أن تصف.</p>
+    <p class="fr">Je t'aime, ma chérie. Tu es mon cœur, mon âme, ma vie. ❤️</p>
+  </div>
+</section>
+
+<!-- العداد -->
+<section>
+  <h2 style="color:var(--gold);font-size:clamp(24px,5vw,36px);margin-bottom:10px;">حبنا مستمر منذ</h2>
+  <div class="counter" id="counter">
+    <div class="count-box"><div class="num" id="days">0</div><div class="lbl">يوم</div></div>
+    <div class="count-box"><div class="num" id="hours">0</div><div class="lbl">ساعة</div></div>
+    <div class="count-box"><div class="num" id="mins">0</div><div class="lbl">دقيقة</div></div>
+    <div class="count-box"><div class="num" id="secs">0</div><div class="lbl">ثانية</div></div>
+  </div>
+</section>
+
+<!-- أسباب -->
+<section>
+  <h2 style="color:var(--gold);font-size:clamp(24px,5vw,36px);margin-bottom:10px;">لماذا أحبكِ؟</h2>
+  <div class="reasons">
+    <div class="reason"><div class="emoji">🌹</div><h3>جمالك</h3><p>جمالك لا يشبه أحدًا، يخطف قلبي كل مرة.</p></div>
+    <div class="reason"><div class="emoji">😊</div><h3>ابتسامتك</h3><p>ابتسامتك تضيء أحلك أيامي.</p></div>
+    <div class="reason"><div class="emoji">💖</div><h3>قلبك</h3><p>قلبك الطيب هو أجمل ما فيكِ.</p></div>
+    <div class="reason"><div class="emoji">🌍</div><h3>وجودك</h3><p>وجودك في حياتي يجعل كل شيء أجمل.</p></div>
+  </div>
+</section>
+
+<!-- الخاتمة -->
+<section>
+  <div class="final">أحبكِ يا لين</div>
+  <div class="final-sub">إلى الأبد... يوسف ❤️</div>
+</section>
+
+<script>
+// نجوم
+const stars = document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*3+1;
+  s.style.width=size+'px';s.style.height=size+'px';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*3+'s';
+  stars.appendChild(s);
+}
+// قلوب متطايرة
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='floating-heart';
+  h.textContent=['❤️','💖','💕','🌹','💗'][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDuration=(Math.random()*4+4)+'s';
+  h.style.fontSize=(Math.random()*16+16)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},600);
+// الموسيقى
+const music=document.getElementById('bgMusic');
+const btn=document.getElementById('musicBtn');
+btn.addEventListener('click',()=>{
+  if(music.paused){music.play();btn.textContent='⏸️ إيقاف الموسيقى';}
+  else{music.pause();btn.textContent='🎵 تشغيل الموسيقى';}
+});
+// العداد (تاريخ البداية - عدّله)
+const startDate=new Date('2024-01-01T00:00:00');
+function updateCounter(){
+  const now=new Date();
+  const diff=now-startDate;
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff/(1000*60*60))%24);
+  const mins=Math.floor((diff/(1000*60))%60);
+  const secs=Math.floor((diff/1000)%60);
+  document.getElementById('days').textContent=days;
+  document.getElementById('hours').textContent=hours;
+  document.getElementById('mins').textContent=mins;
+  document.getElementById('secs').textContent=secs;
+}
+updateCounter();
+setInterval(updateCounter,1000);
+</script>
 </body>
 </html>
