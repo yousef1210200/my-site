@@ -7,9 +7,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0a1a;--surface:#15102a;--pink:#ff4d8d;--pink2:#ff8fb8;--gold:#ffd166;--purple:#7c3aed;--text:#fff;--muted:#c9b8d6;}
+[data-theme="light"]{--bg:#fff5f8;--surface:#ffffff;--text:#2d1b2e;--muted:#7a5c7e;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.9;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.9;transition:background .4s,color .4s;}
 section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;}
 section.visible{opacity:1;transform:translateY(0);}
 .hero h1{font-family:'Great Vibes',cursive;font-size:clamp(46px,10vw,110px);background:linear-gradient(135deg,var(--pink),var(--gold),var(--pink2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
@@ -20,7 +21,12 @@ section.visible{opacity:1;transform:translateY(0);}
 @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
 .hero-img{margin-top:26px;width:min(320px,80vw);border-radius:24px;box-shadow:0 20px 50px rgba(255,77,141,.25);border:3px solid rgba(255,77,141,.4);animation:floatImg 4s ease-in-out infinite;}
 @keyframes floatImg{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.fixed-btns{position:fixed;top:18px;left:18px;z-index:100;display:flex;gap:8px;}
+.fixed-btns button{border:none;padding:11px 16px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:13px;}
+#musicBtn{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;box-shadow:0 6px 18px rgba(255,77,141,.35);}
+#themeBtn{background:var(--surface);color:var(--text);border:1px solid var(--pink);}
 .card{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border:1px solid rgba(255,77,141,.3);border-radius:22px;padding:36px 26px;max-width:600px;width:100%;}
+[data-theme="light"] .card{background:#fff;}
 .card h2{font-size:clamp(24px,5.5vw,36px);color:var(--gold);margin-bottom:18px;}
 .card p{color:var(--muted);font-size:clamp(15px,3.4vw,19px);margin-bottom:14px;}
 .card .fr{font-style:italic;color:var(--pink2);}
@@ -43,9 +49,11 @@ section.visible{opacity:1;transform:translateY(0);}
 .gift-btn{background:linear-gradient(135deg,#7c3aed,var(--pink));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:15px;margin-top:20px;}
 .gift-box{display:none;margin-top:20px;font-size:40px;animation:shake .5s;}
 @keyframes shake{0%,100%{transform:rotate(0);}25%{transform:rotate(-10deg);}75%{transform:rotate(10deg);}}
-.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:900px;width:100%;margin-top:26px;}
-.img-grid img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:2px solid rgba(255,77,141,.3);transition:.3s;}
-.img-grid img:hover{transform:scale(1.04);border-color:var(--pink);}
+.anime-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;max-width:900px;width:100%;margin-top:26px;}
+.anime-grid .anime-card{position:relative;border-radius:16px;overflow:hidden;border:2px solid rgba(255,77,141,.3);height:200px;background:var(--surface);}
+.anime-grid img{width:100%;height:100%;object-fit:cover;transition:.3s;}
+.anime-grid .anime-card:hover img{transform:scale(1.06);}
+.anime-grid .tag{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));padding:10px;font-size:13px;color:#fff;text-align:center;}
 .firework{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:98;}
 .capsule{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;transition:.3s;box-shadow:0 8px 20px rgba(255,77,141,.3);}
 .capsule:hover{transform:scale(1.1);}
@@ -62,14 +70,15 @@ section.visible{opacity:1;transform:translateY(0);}
 .quiz-opt:hover{background:rgba(255,77,141,.1);}
 .petal{position:fixed;top:-30px;pointer-events:none;z-index:3;font-size:20px;animation:fall linear forwards;}
 @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1;}100%{transform:translateY(110vh) rotate(360deg);opacity:0;}}
-.water-btn{background:linear-gradient(135deg,#38bdf8,#7dd3fc);border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;margin-top:20px;}
-.water-num{font-size:40px;font-weight:800;color:#38bdf8;margin-top:14px;}
-@media(max-width:600px){.card{padding:28px 18px;}.count-box{min-width:78px;padding:14px 16px;}.img-grid img{height:140px;}.wheel-wrap{width:200px;height:200px;}}
+@media(max-width:600px){.card{padding:28px 18px;}.count-box{min-width:78px;padding:14px 16px;}.anime-grid .anime-card{height:160px;}.wheel-wrap{width:200px;height:200px;}}
 </style>
 </head>
 <body>
 <audio id="bgMusic" loop preload="auto"><source src="love.mp3" type="audio/mpeg"></audio>
-<button class="secret-btn" id="musicBtn" style="position:fixed;top:18px;left:18px;z-index:100;">🎵 موسيقى</button>
+<div class="fixed-btns">
+  <button id="musicBtn">🎵 موسيقى</button>
+  <button id="themeBtn">🌙</button>
+</div>
 
 <section class="hero">
   <h1>Lina ❤️ Youssef</h1>
@@ -101,13 +110,8 @@ section.visible{opacity:1;transform:translateY(0);}
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">صور كيوت</h2>
-  <div class="img-grid">
-    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&q=80" alt="قلوب">
-    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&q=80" alt="ورود">
-    <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=400&q=80" alt="رومانسي">
-    <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=400&q=80" alt="طبيعة">
-  </div>
+  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">صور أنمي كيوت</h2>
+  <div class="anime-grid" id="animeGrid"></div>
 </section>
 
 <section>
@@ -134,12 +138,6 @@ section.visible{opacity:1;transform:translateY(0);}
 </section>
 
 <section>
-  <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">شبر مية في الحب</h2>
-  <button class="water-btn" id="waterBtn">💧 اضغطي</button>
-  <div class="water-num" id="waterNum">0</div>
-</section>
-
-<section>
   <h2 style="color:var(--gold);font-size:clamp(23px,5vw,34px);margin-bottom:8px;">اختبار سريع</h2>
   <div class="quiz-box" id="quizBox"></div>
 </section>
@@ -152,29 +150,57 @@ section.visible{opacity:1;transform:translateY(0);}
 </section>
 
 <script>
+// الموسيقى
 const music=document.getElementById('bgMusic');const mBtn=document.getElementById('musicBtn');
 mBtn.addEventListener('click',()=>{if(music.paused){music.play();mBtn.textContent='⏸️ إيقاف';}else{music.pause();mBtn.textContent='🎵 موسيقى';}});
+// الوضع الليلي
+const themeBtn=document.getElementById('themeBtn');
+if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');themeBtn.textContent='☀️';}
+themeBtn.addEventListener('click',()=>{const l=document.documentElement.getAttribute('data-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');themeBtn.textContent='🌙';localStorage.setItem('theme','dark');}else{document.documentElement.setAttribute('data-theme','light');themeBtn.textContent='☀️';localStorage.setItem('theme','light');}});
+// التحية حسب الوقت
 const hour=new Date().getHours();
 document.getElementById('greeting').textContent = hour<12?'صباح الخير يا لين ☀️':hour<18?'مساء النور يا لين 🌤️':'مساء الخير يا لين 🌙';
+// الكتابة
 const typingText='لين، لسه بنتعرف، بس حبيت أعمل لكِ حاجة صغيرة تعبر عن اللي جوايا...';
 const typingEl=document.getElementById('typing');let ti=0;
 function type(){if(ti<typingText.length){typingEl.textContent+=typingText.charAt(ti);ti++;setTimeout(type,60);}}type();
+// العداد
 const startDate=new Date('2026-12-15T13:42:00+02:00');
 function updateCounter(){const now=new Date();let diff=now-startDate;if(diff<0)diff=0;document.getElementById('days').textContent=Math.floor(diff/86400000);document.getElementById('hours').textContent=Math.floor((diff/3600000)%24);document.getElementById('mins').textContent=Math.floor((diff/60000)%60);document.getElementById('secs').textContent=Math.floor((diff/1000)%60);}
 updateCounter();setInterval(updateCounter,1000);
+// صور الأنمي
+const animeTags=['كيوت','لطيف','حب','رومانسي'];
+async function loadAnime(){
+  const grid=document.getElementById('animeGrid');
+  for(let i=0;i<4;i++){
+    const card=document.createElement('div');card.className='anime-card';
+    const img=document.createElement('img');
+    const tag=document.createElement('div');tag.className='tag';tag.textContent='أنمي كيوت ❤️';
+    try{
+      const res=await fetch('https://api.waifu.pics/sfw/waifu');
+      const data=await res.json();
+      img.src=data.url;
+    }catch(e){
+      img.src=['https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&q=80','https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&q=80','https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=400&q=80','https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=400&q=80'][i];
+    }
+    img.alt='anime';
+    card.appendChild(img);card.appendChild(tag);grid.appendChild(card);
+  }
+}
+loadAnime();
+// الرسالة السرية
 const secretMessages=['مبسوط إني عرفتك ❤️','بحس إنك بنت محترمة جداً','أول انطباع عنكِ كان جميل','لسه في حاجات كتير نفسي أعرفها عنكِ','يارب أيامنا الجاية تكون حلوة'];
 document.getElementById('secretBtn').addEventListener('click',()=>{const el=document.getElementById('secretMsg');el.textContent=secretMessages[Math.floor(Math.random()*secretMessages.length)];el.style.display='block';});
+// المفاجأة
 document.getElementById('giftBtn').addEventListener('click',()=>{document.getElementById('giftBox').style.display='block';document.getElementById('giftBtn').style.display='none';});
-// كبسولات
+// الكبسولات
 const capsuleMsgs=['مبسوط إني عرفتك ❤️','بحس إنك بنت محترمة','أول انطباع عنكِ جميل','نفسي نتعرف أكتر','أغنيتك المفضلة إيه؟','صباحك أحلى من أي حاجة'];
 document.querySelectorAll('.capsule').forEach(c=>{c.addEventListener('click',()=>{const i=c.dataset.i;c.classList.add('opened');c.textContent='💝';document.getElementById('capsuleMsg').textContent=capsuleMsgs[i];});});
-// عجلة
+// العجلة
 const wheel=document.getElementById('wheel');const spinBtn=document.getElementById('spinBtn');const resultEl=document.getElementById('wheelResult');
 const prizes=['وردة 🌹','قهوة ☕','فيلم 🎬','مشي 🚶‍♀️','رسالة حب 💌','مفاجأة 🎁'];let rot=0;
 spinBtn.addEventListener('click',()=>{rot+=360*4+Math.floor(Math.random()*360);wheel.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{const idx=Math.floor(Math.random()*prizes.length);resultEl.textContent='النتيجة: '+prizes[idx];},4100);});
-// شبر مية
-let water=0;document.getElementById('waterBtn').addEventListener('click',()=>{water++;document.getElementById('waterNum').textContent=water;});
-// اختبار
+// الاختبار
 const quiz=[{q:'أول انطباع عنكِ كان؟',o:['جميل','عادي','غريب'],a:0},{q:'أحلى حاجة فيكِ؟',o:['ابتسامتك','كلامك','ذوقك'],a:0},{q:'نفسي نعمل إيه؟',o:['نتعرف أكتر','نخرج','نقعد نتكلم'],a:0}];
 let qi=0;const quizBox=document.getElementById('quizBox');
 function renderQuiz(){if(qi>=quiz.length){quizBox.innerHTML='<h3 style="color:var(--gold)">أحسنتِ! ❤️</h3><p>أنتِ تعرفين كل شيء عنا</p>';return;}const q=quiz[qi];quizBox.innerHTML=`<div class="quiz-q">${q.q}</div>`+q.o.map((o,i)=>`<button class="quiz-opt" onclick="ans(${i})">${o}</button>`).join('');}
