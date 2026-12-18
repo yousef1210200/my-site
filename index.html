@@ -6,16 +6,18 @@
 <title>لين ❤️ يوسف</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0a1a;--pink:#ff4d8d;--pink2:#ff8fb8;--gold:#ffd166;--purple:#7c3aed;--text:#fff;--muted:#c9b8d6;}
+:root{--bg:#0d0a1a;--pink:#ff4d8d;--pink2:#ff8fb8;--gold:#ffd166;--text:#fff;--muted:#c9b8d6;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.9;}
-section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;}
+section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;}
+section.visible{opacity:1;transform:translateY(0);}
 .hero h1{font-family:'Great Vibes',cursive;font-size:clamp(46px,10vw,110px);background:linear-gradient(135deg,var(--pink),var(--gold),var(--pink2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;}
 .hero .sub{font-size:clamp(17px,4vw,26px);color:var(--muted);margin-top:10px;}
 .hero .flags{font-size:clamp(28px,6vw,44px);margin-top:16px;}
 .hero .names{font-size:clamp(20px,5vw,34px);font-weight:800;margin-top:8px;}
-.hero .names span{color:var(--pink);}
+.hero .names span{color:var(--pink);display:inline-block;animation:beat 1.5s infinite;}
+@keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
 .music-btn{position:fixed;top:18px;left:18px;z-index:100;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border:none;padding:11px 18px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:13px;box-shadow:0 6px 18px rgba(255,77,141,.35);}
 .music-btn:active{transform:scale(.96);}
 .card{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border:1px solid rgba(255,77,141,.3);border-radius:22px;padding:36px 26px;max-width:600px;width:100%;box-shadow:0 16px 45px rgba(255,77,141,.12);}
@@ -38,14 +40,11 @@ section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction
 .secret-msg{display:none;margin-top:16px;color:var(--pink2);font-size:16px;}
 .floating-heart{position:fixed;bottom:-40px;pointer-events:none;z-index:2;animation:floatUp linear forwards;}
 @keyframes floatUp{0%{transform:translateY(0);opacity:.9;}100%{transform:translateY(-105vh);opacity:0;}}
-.click-heart{position:fixed;pointer-events:none;z-index:99;font-size:24px;animation:pop .8s ease forwards;}
-@keyframes pop{0%{transform:scale(1);opacity:1;}100%{transform:scale(2.5) translateY(-60px);opacity:0;}}
-.gift-btn{background:linear-gradient(135deg,var(--purple),var(--pink));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:15px;margin-top:20px;box-shadow:0 8px 25px rgba(124,58,237,.35);}
+.click-heart{position:fixed;pointer-events:none;z-index:99;font-size:22px;animation:pop .7s ease forwards;}
+@keyframes pop{0%{transform:scale(1) translateY(0);opacity:1;}100%{transform:scale(2) translateY(-50px);opacity:0;}}
+.gift-btn{background:linear-gradient(135deg,#7c3aed,var(--pink));border:none;color:#fff;padding:12px 28px;border-radius:999px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;font-size:15px;margin-top:20px;box-shadow:0 8px 25px rgba(124,58,237,.35);}
 .gift-box{display:none;margin-top:20px;font-size:40px;animation:shake .5s;}
 @keyframes shake{0%,100%{transform:rotate(0);}25%{transform:rotate(-10deg);}75%{transform:rotate(10deg);}}
-.song-list{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
-.song-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,77,141,.3);color:var(--text);padding:12px 20px;border-radius:12px;font-family:'Cairo',sans-serif;cursor:pointer;font-size:14px;text-align:right;}
-.song-btn:hover{border-color:var(--pink);}
 @media(max-width:600px){.card{padding:28px 18px;}.count-box{min-width:78px;padding:14px 16px;}}
 </style>
 </head>
@@ -119,9 +118,12 @@ function updateCounter(){const now=new Date();let diff=now-startDate;if(diff<0)d
 updateCounter();setInterval(updateCounter,1000);
 document.getElementById('secretBtn').addEventListener('click',()=>{document.getElementById('secretMsg').style.display='block';document.getElementById('secretBtn').style.display='none';});
 document.getElementById('giftBtn').addEventListener('click',()=>{document.getElementById('giftBox').style.display='block';document.getElementById('giftBtn').style.display='none';});
-document.addEventListener('click',(e)=>{const h=document.createElement('div');h.className='click-heart';h.textContent=['❤️','💖','💕'][Math.floor(Math.random()*3)];h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),800);});
+document.addEventListener('click',(e)=>{const h=document.createElement('div');h.className='click-heart';h.textContent=['❤️','💖','💕'][Math.floor(Math.random()*3)];h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),700);});
 let lastHeart=0;
-setInterval(()=>{const now=Date.now();if(now-lastHeart<1500)return;lastHeart=now;const h=document.createElement('div');h.className='floating-heart';h.textContent=['❤️','💖','💕','🌹'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.fontSize=(Math.random()*12+14)+'px';h.style.animationDuration=(Math.random()*3+5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8500);},900);
+setInterval(()=>{const now=Date.now();if(now-lastHeart<1800)return;lastHeart=now;const h=document.createElement('div');h.className='floating-heart';h.textContent=['❤️','💖','💕','🌹'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.fontSize=(Math.random()*12+14)+'px';h.style.animationDuration=(Math.random()*3+5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8500);},1000);
+const sections=document.querySelectorAll('section');
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.15});
+sections.forEach(s=>observer.observe(s));
 </script>
 </body>
 </html>
