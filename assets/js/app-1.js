@@ -856,6 +856,3 @@
     audio.pause();
   });
 })();
-
-// === FLIP_BTN_SAFE_TAP ===
-document.addEventListener('click', (e) => { const btn = e.target.closest('#prevPage, #nextPage'); if (!btn) return; btn.style.pointerEvents = 'auto'; }, true);
