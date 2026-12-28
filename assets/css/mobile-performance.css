@@ -24,7 +24,7 @@
 /* Extra phone smoothness: lighter paint, steadier flipping. */
 @media (max-width: 820px) {
   body { overscroll-behavior: none; }
-  .book, .sheet { touch-action: pan-y; }
+  .book, .sheet { touch-action: none; }
   .floating-layer { display: none !important; }
   .photo-card, .glass, .nav-btn, .music-btn, .song-card, .quiz-card {
     box-shadow: 0 6px 18px rgba(92,33,64,.18) !important;
@@ -38,3 +38,5 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+.flip-btn, #prev-page, #next-page, #back-to-cover { pointer-events: auto !important; }
