@@ -1,3 +1,52 @@
-html, body { width: 100%; min-height: 100dvh; margin: 0; padding: 0; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
-.photo-btn img, .album-main img, #bigHeart img, .envelope img { max-width: 100%; height: 100%; object-fit: cover; }
-.flip-btn, #prevPage, #nextPage, #prev-page, #next-page, #back-to-cover, .deck-controls button, .photo-btn, button, [role="button"], a { touch-action: manipulation; pointer-events: auto; }
+html, body {
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* أبعاد مرنة حسب الجهاز */
+#book {
+  width: min(92vw, 440px);
+  height: min(calc(100dvh - var(--player-h, 76px) - 116px), 660px);
+  min-height: 430px;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  #book {
+    width: min(76vw, 520px);
+    height: min(calc(100dvh - var(--player-h, 76px) - 110px), 720px);
+  }
+}
+
+@media (min-width: 1024px) {
+  #book {
+    width: min(46vw, 540px);
+    height: min(calc(100dvh - var(--player-h, 76px) - 96px), 760px);
+  }
+}
+
+/* تثبيت الصور بدون كراش أو تمدد */
+.photo-btn img,
+.album-main img,
+#bigHeart img,
+.envelope img,
+.lb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: 100%;
+}
+
+/* منع تكسير الكلام أو خروجه */
+.page-body,
+.paper,
+.center-col,
+#player .info,
+.lead,
+.cover .sub {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
