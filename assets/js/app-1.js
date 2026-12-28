@@ -360,9 +360,9 @@
   const sheets = Array.from(document.querySelectorAll(".sheet"));
   const totalSheets = sheets.length;
   const pageIndicator = document.getElementById("page-indicator");
-  const prevBtn = document.getElementById("prev-page");
-  const nextBtn = document.getElementById("next-page");
-  const coverBtn = document.getElementById("back-to-cover");
+  const prevBtn = (document.getElementById("prev-page") || document.getElementById("prevPage"));
+  const nextBtn = (document.getElementById("next-page") || document.getElementById("nextPage"));
+  const coverBtn = (document.getElementById("back-to-cover") || document.getElementById("backToCover"));
 
   let current = 0;
   let flipping = false;
