@@ -58,7 +58,7 @@
     if(!canvas3d || reduceMotion || saveData) return;
     try{
       if(!window.THREE){
-        await loadScript("./three.bundle.js");
+        await loadScript("./assets/js/three.bundle.js");
       }
       initScene();
     }catch(_err){
