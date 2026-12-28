@@ -455,7 +455,8 @@
         s.style.transform = "";
       });
       current = 0;
-      syncZIndex();
+      window.__amalReady = true;
+  syncZIndex();
       updateControls();
       return;
     }
@@ -571,17 +572,36 @@
   }
 
   if(book){
+    let activePointerId = null;
+    let dragMoved = false;
+
     book.addEventListener("pointerdown", (e) => {
       if(e.pointerType === "mouse" && e.button !== 0) return;
+      if(activePointerId !== null) return;
+      activePointerId = e.pointerId;
+      dragMoved = false;
       startDrag(e.clientX, e.target);
     });
-    window.addEventListener("pointermove", (e) => moveDrag(e.clientX), { passive: true });
-    window.addEventListener("pointerup", (e) => endDrag(e.clientX));
-    window.addEventListener("pointercancel", (e) => endDrag(e.clientX));
+
+    window.addEventListener("pointermove", (e) => {
+      if(activePointerId === null || e.pointerId !== activePointerId) return;
+      if(Math.abs(e.clientX - dragStartX) > 10) dragMoved = true;
+      moveDrag(e.clientX);
+    }, { passive: true });
+
+    const finishPointer = (e) => {
+      if(activePointerId === null || e.pointerId !== activePointerId) return;
+      activePointerId = null;
+      endDrag(e.clientX);
+      setTimeout(() => { dragMoved = false; }, 0);
+    };
+
+    window.addEventListener("pointerup", finishPointer);
+    window.addEventListener("pointercancel", finishPointer);
 
     book.addEventListener("click", (e) => {
+      if(dragMoved) return;
       if(e.target.closest("button, a, iframe, .photo-frame")) return;
-      if(Math.abs(dragStartX - e.clientX) > 10) return;
       const rect = book.getBoundingClientRect();
       const rel = (e.clientX - rect.left) / rect.width;
       if(rel > 0.5) nextPage();
