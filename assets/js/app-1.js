@@ -776,9 +776,11 @@
 
   // ---------- Local Audio Player ----------
   const tracks = [
-    { title: "لحن البداية — إهداء إلى لين", src: "./audio/track1.mp3" },
-    { title: "ليلة رأس السنة", src: "./audio/track2.mp3" },
-    { title: "همسات الشتاء", src: "./audio/track3.mp3" }
+    { title: "قلبي يا قلبي", src: "./audio/albi-ya-albi.mp3" },
+    { title: "أنا وبس", src: "./audio/ana-w-bass.mp3" },
+    { title: "أغنية العين", src: "./audio/eye-song.mp3" },
+    { title: "هيجيلي موجوع", src: "./audio/haygely-mawgow3.mp3" },
+    { title: "من أول دقيقة", src: "./audio/min-awel-dekika.mp3" }
   ];
   const audio = new Audio();
   audio.preload = "metadata";
@@ -876,3 +878,16 @@
     audio.pause();
   });
 })();
+
+  const eyeSongBtn = document.getElementById("eyeSongBtn");
+  if (eyeSongBtn) {
+    eyeSongBtn.addEventListener("click", () => {
+      const eyeIdx = tracks.findIndex(t => t.src.includes("eye-song.mp3"));
+      if (eyeIdx !== -1 && typeof playTrack === "function") {
+        playTrack(eyeIdx);
+      } else {
+        audio.src = "./audio/eye-song.mp3";
+        audio.play().catch(() => {});
+      }
+    });
+  }
